@@ -31,17 +31,17 @@ class ReviewPackage:
     sha256: str
 
 
-def collect_review_files(article: Path, destination: Path) -> tuple[Path, ...]:
-    """Select a reproducible source set, rejecting links that escape the article."""
-    article = article.resolve()
+def collect_review_files(project: Path, destination: Path) -> tuple[Path, ...]:
+    """Select a reproducible source set, rejecting links that escape the project."""
+    project = project.resolve()
     destination = destination.resolve()
     selected: list[Path] = []
-    for path in article.rglob("*"):
-        relative = path.relative_to(article)
+    for path in project.rglob("*"):
+        relative = path.relative_to(project)
         if EXCLUDED_DIRECTORIES.intersection(relative.parts) or not path.is_file():
             continue
         if (
-            path.name.startswith(("article-review-package.zip", "source-review-package.zip"))
+            path.name.startswith(("review-package.zip", "source-review-package.zip"))
             or path.resolve() == destination
             or path.name == ".DS_Store"
             or path.name == ".env"
@@ -51,21 +51,21 @@ def collect_review_files(article: Path, destination: Path) -> tuple[Path, ...]:
             or ".sqlite-" in path.name
         ):
             continue
-        if not path.resolve().is_relative_to(article):
-            raise ValueError(f"Review source escapes the article directory: {relative}")
+        if not path.resolve().is_relative_to(project):
+            raise ValueError(f"Review source escapes the project directory: {relative}")
         selected.append(path)
     return tuple(sorted(selected))
 
 
-def package_review(article: Path, destination: Path | None = None) -> ReviewPackage:
+def package_review(project: Path, destination: Path | None = None) -> ReviewPackage:
     """Atomically replace the requested ZIP only after validating its full contents."""
-    article = article.resolve()
-    destination = (destination or article / "source-review-package.zip").resolve()
-    if not article.is_dir() or destination.suffix != ".zip":
+    project = project.resolve()
+    destination = (destination or project / "source-review-package.zip").resolve()
+    if not project.is_dir() or destination.suffix != ".zip":
         raise ValueError(
-            "A review package needs an existing article directory and a .zip destination"
+            "A review package needs an existing project directory and a .zip destination"
         )
-    sources = collect_review_files(article, destination)
+    sources = collect_review_files(project, destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
         dir=destination.parent, suffix=".zip.tmp", delete=False
@@ -74,12 +74,12 @@ def package_review(article: Path, destination: Path | None = None) -> ReviewPack
     try:
         with zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
             for path in sources:
-                archive.write(path, Path(article.name) / path.relative_to(article))
+                archive.write(path, Path(project.name) / path.relative_to(project))
         with zipfile.ZipFile(temporary) as archive:
             if archive.testzip() is not None:
                 raise ValueError("The generated review archive failed its CRC check")
             for path in sources:
-                name = str(Path(article.name) / path.relative_to(article))
+                name = str(Path(project.name) / path.relative_to(project))
                 if archive.read(name) != path.read_bytes():
                     raise ValueError(f"Source changed while building the review package: {name}")
         temporary.replace(destination)
@@ -97,7 +97,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--source",
-        "--article",
         dest="source",
         type=Path,
         default=Path(__file__).resolve().parents[1],

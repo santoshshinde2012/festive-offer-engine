@@ -41,7 +41,7 @@ The [original results](docs/results/readme.md) and [earlier runtime capture](doc
 
 ## Tests and static checks
 
-Verification runs locally without GitHub billing setup. The optional GitHub workflow uses a [standard Linux runner, free for public repositories](https://docs.github.com/en/actions/concepts/billing-and-usage). No billing setup is required for these checks in this public repository.
+Verification runs locally. There is no GitHub Actions workflow, and Actions is turned off for this repository.
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
