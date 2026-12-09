@@ -34,8 +34,8 @@ class ScenarioTests(unittest.TestCase):
             "test_run",
         )
 
-    def test_article_numbers_and_campaign_reuse(self) -> None:
-        result = run_batch(self.data, "article_fixture")
+    def test_reference_numbers_and_campaign_reuse(self) -> None:
+        result = run_batch(self.data, "reference_fixture")
         self.assertEqual(len(result.decisions), 24)
         self.assertEqual(len(result.slate), 4)
         self.assertEqual(

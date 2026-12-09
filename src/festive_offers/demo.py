@@ -13,7 +13,7 @@ from .serialization import dataset_from_dict
 
 
 def money(paise: int) -> str:
-    """Format exact stored paise for the article's printed scenario."""
+    """Format exact stored paise for the printed scenario."""
     return f"₹{paise // 100}.{paise % 100:02}"
 
 

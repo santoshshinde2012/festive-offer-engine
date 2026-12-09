@@ -41,7 +41,7 @@ class ReviewPackageTests(unittest.TestCase):
 
     def test_sources_and_images_round_trip_while_private_runtime_files_are_excluded(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
-            article = Path(temporary) / "article"
+            project = Path(temporary) / "project"
             files = {
                 "code/src/example.py": "print('example')\n",
                 "assets/diagram.svg": "<svg/>\n",
@@ -52,30 +52,30 @@ class ReviewPackageTests(unittest.TestCase):
                 "code/output/run.sqlite": "database",
             }
             for name, value in files.items():
-                path = article / name
+                path = project / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(value)
-            result = package_review(article)
+            result = package_review(project)
             self.assertEqual(result.file_count, 2)
             with zipfile.ZipFile(result.path) as archive:
                 self.assertEqual(
                     set(archive.namelist()),
-                    {"article/code/src/example.py", "article/assets/diagram.svg"},
+                    {"project/code/src/example.py", "project/assets/diagram.svg"},
                 )
-                self.assertEqual(archive.read("article/assets/diagram.svg"), b"<svg/>\n")
+                self.assertEqual(archive.read("project/assets/diagram.svg"), b"<svg/>\n")
 
     def test_external_source_link_does_not_replace_a_previous_review(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            article = root / "article"
-            article.mkdir()
-            destination = article / "article-review-package.zip"
+            project = root / "project"
+            project.mkdir()
+            destination = project / "review-package.zip"
             destination.write_bytes(b"previous review")
             outside = root / "outside.py"
             outside.write_text("# outside source")
-            (article / "linked.py").symlink_to(outside)
+            (project / "linked.py").symlink_to(outside)
             with self.assertRaisesRegex(ValueError, "escapes"):
-                package_review(article)
+                package_review(project)
             self.assertEqual(destination.read_bytes(), b"previous review")
 
     def test_dependency_guard_detects_adapter_import_in_a_use_case(self) -> None:
