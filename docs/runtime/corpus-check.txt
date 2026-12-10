@@ -1,18 +1,4 @@
-=== Editorial packages: 6 ===
-WARN: articles/041-holdmap-without-llm 3094 words outside house planning range 1650–2200
-OK: articles/041-holdmap-without-llm structure, citations, markup and local links
-WARN: articles/042-ai-interface-value 4975 words outside house planning range 1650–2200
-OK: articles/042-ai-interface-value structure, citations, markup and local links
-WARN: articles/042-ai-interface-value/v2/part-1 has no Practical Walk-through/Source Code heading
-WARN: articles/042-ai-interface-value/v2/part-1 2947 words outside house planning range 1650–2200
-OK: articles/042-ai-interface-value/v2/part-1 structure, citations, markup and local links
-WARN: articles/042-ai-interface-value/v2/part-2 3113 words outside house planning range 1650–2200
-OK: articles/042-ai-interface-value/v2/part-2 structure, citations, markup and local links
-OK: articles/043-festive-offer-ranking structure, citations, markup and local links
-WARN: articles/044-ai-ux-happy-path 2818 words outside house planning range 1650–2200
-OK: articles/044-ai-ux-happy-path structure, citations, markup and local links
-OK: published catalog matches 107 metadata files (story bodies remain on Medium)
-=== Tier C: articles/043-festive-offer-ranking ===
+=== Tier C: festive-offer-engine ===
 test_admitted_merchant_basket_is_frozen (test_end_to_end.EndToEndTests.test_admitted_merchant_basket_is_frozen) ... ok
 test_authentication_event_identity_and_stale_conflicting_evidence (test_end_to_end.EndToEndTests.test_authentication_event_identity_and_stale_conflicting_evidence) ... ok
 test_binding_and_partial_capture_are_held_for_reconciliation (test_end_to_end.EndToEndTests.test_binding_and_partial_capture_are_held_for_reconciliation) ... ok
@@ -117,6 +103,5 @@ Reserved ₹1200.00 maximum liability; capture -> cashback OWED; separate receip
 Exact retry reused application; changed request key could not award the same payment twice
 Definitive failure -> RELEASED; uncertain dispatch stayed HELD until original-reference reconciliation -> OWED
 Budget conservation: True; batch decisions=24, ranked=4
-Durable database, snapshots, events and exports: /Users/santosh/Documents/workspace/blogs/articles/043-festive-offer-ranking/code/output/system_20261107T164649_790251Z
-OK: articles/043-festive-offer-ranking
+Durable database, snapshots, events and exports: <repo>/output/system_20261107T164649_790251Z
 === Corpus gate: PASSED (review warnings above) ===
