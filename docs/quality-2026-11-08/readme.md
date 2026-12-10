@@ -1,4 +1,4 @@
-# Local runtime verification — 8 November 2026
+# Local runtime verification: 8 November 2026
 
 This record covers Festive Offer Engine, its browser client, notebooks and result
 tools. Static and tooling checks have been refreshed for the standalone
@@ -94,6 +94,4 @@ adapter or extension.
 
 ## Standalone extraction check
 
-The fresh `standalone_20261108` capture binds 89 source/configuration files and syntax-checks 69 Python files. A temporary isolated copy also passed static checks, all 22 tooling tests and the complete application scenario. [Isolation transcript](standalone-isolation.txt). The HTTP summary and responses above were refreshed from the standalone repository. No local article path is needed to run this source.
-
-**Publication-link update — 9 November 2026:** [Designing Festive Offers with Databricks](https://levelup.gitconnected.com/designing-festive-offers-with-databricks-7335b2535156) was published in Level Up Coding on 8 November 2026, as verified from Medium RSS metadata. The recorded runtime observations and source hashes retain their original identities.
+The fresh `standalone_20261108` capture binds 89 source/configuration files and syntax-checks 69 Python files. A temporary isolated copy also passed static checks, all 22 tooling tests and the complete application scenario. [Isolation transcript](standalone-isolation.txt). The HTTP summary and responses above were refreshed from the standalone repository. No path outside this repository is needed to run this source.
