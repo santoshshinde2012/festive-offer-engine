@@ -64,4 +64,4 @@ Reserved ₹1200.00 maximum liability; capture -> cashback OWED; separate receip
 Exact retry reused application; changed request key could not award the same payment twice
 Definitive failure -> RELEASED; uncertain dispatch stayed HELD until original-reference reconciliation -> OWED
 Budget conservation: True; batch decisions=24, ranked=4
-Durable database, snapshots, events and exports: /Users/santosh/Documents/workspace/blogs/festive-offer-ranking/demo/output/documented_results_20261106_final
+Durable database, snapshots, events and exports: <repo>/output/documented_results_20261106_final

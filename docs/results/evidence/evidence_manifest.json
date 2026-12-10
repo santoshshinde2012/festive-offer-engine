@@ -5,11 +5,11 @@
   "capture_started_at_utc": "2026-11-06T14:34:34.905444+00:00",
   "capture_duration_seconds": 0.8896915410005022,
   "command": [
-    "/Users/santosh/Documents/workspace/blogs/festive-offer-ranking/demo/run_demo.sh",
+    "<repo>/run_demo.sh",
     "--run-id",
     "documented_results_20261106_final"
   ],
-  "working_directory": "/Users/santosh/Documents/workspace/blogs/festive-offer-ranking/demo",
+  "working_directory": "<repo>",
   "exit_code": 0,
   "runtime": {
     "python": "3.12.6",
@@ -176,8 +176,8 @@
       "size_bytes": 706
     },
     "run.log": {
-      "sha256": "9543378d644b69723be17379ce189ca0eda26fadc116f36d33abc6e4f78edf6d",
-      "size_bytes": 8709
+      "sha256": "d532fd372a8c5562987bd196c3953ee391e5ca7194bd0a2505aab63dd86bbf77",
+      "size_bytes": 8648
     },
     "run_manifest.json": {
       "sha256": "ec1b82466223400b2260628cbfbefeab6013478ffdd40fdabd8b725fee008da9",
